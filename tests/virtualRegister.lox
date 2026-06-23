@@ -1,0 +1,18 @@
+// Crie uma função makeRegister que recebe um valor inicial.
+// Ela deve retornar uma função interna (closure) que, a cada vez que for chamada com um valor
+// numérico, adiciona esse valor ao estado interno do registrador e o imprime.
+
+fun makeRegister(initialValue) {
+	var state = initialValue;
+
+	fun update(value) {
+		state = state + value;
+		print state;
+	}
+
+	return update;
+}
+
+var regA = makeRegister(10);
+regA(5);	// Imprime: 15
+regA(-2);	// Imprime: 13

@@ -1,0 +1,17 @@
+// Escreva uma função chamada hitSphere que recebe as coordenadas 2D de um ponto (px, py),
+// o centro de uma esfera (cx, cy) e o seu raio.
+// A função deve retornar true se o ponto estiver dentro ou na borda da esfera,
+// e false caso contrário.
+
+fun hitSphere(px, py, cx, cy, radius) {
+	var dx = px - cx;
+	var dy = py - cy;
+
+	var distanceSquared = (dx * dx) + (dy * dy);
+	var radiusSquared = radius * radius;
+
+	return distanceSquared <= radiusSquared;
+}
+
+print hitSphere(0, 0, 0, 0, 5);		// Esperado: true
+print hitSphere(10, 10, 0, 0, 2);	// Esperado: false

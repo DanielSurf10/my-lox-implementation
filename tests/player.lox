@@ -1,0 +1,46 @@
+// 1. Crie uma classe base Object2D com um método init(x, y) para definir sua posição e um
+// método move(dx, dy) que altera e imprime as novas coordenadas usando o this.
+// 2. Crie uma classe derivada Player que herda de Object2D usando o operador <.
+// 3. O Player deve ter seu próprio init(x, y, name), chamando o inicializador da classe base
+// através da palavra-chave super, além de salvar o nome. Adicione um método status() no Player
+// que imprima o nome do jogador.
+
+class Object2D {
+	init(x, y) {
+		this.x = x;
+		this.y = y;
+	}
+
+	move(dx, dy) {
+		this.x = this.x + dx;
+		this.y = this.y + dy;
+
+		print "Nova posicao X:";
+		print this.x;
+		print "Nova posicao Y:";
+		print this.y;
+	}
+}
+
+class Player < Object2D {
+	init(x, y, name) {
+		super.init(x, y);
+		this.name = name;
+	}
+
+	status() {
+		print "Jogador:";
+		print this.name;
+	}
+}
+
+var p1 = Player(0, 0, "Heroi");
+p1.status();
+// Imprime: Jogador:
+// Imprime: Heroi
+
+p1.move(5, 3);
+// Imprime: Nova posicao X:
+// Imprime: 5
+// Imprime: Nova posicao Y:
+// Imprime: 3
